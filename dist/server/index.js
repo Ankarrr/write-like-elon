@@ -37,7 +37,12 @@ async function generateAnswer(request, env) {
       signal:AbortSignal.timeout(45000),
       body:JSON.stringify({
         model:"gpt-5.4-mini", store:false, max_output_tokens:1000,
-        instructions:"Answer the user's question directly in English. Apply the following reasoning and writing style where it fits the question. Give specific, useful substance. If a factual question has a simple answer, give it plainly. This is an AI-generated perspective. Never claim to be the real person or invent their experiences, views, or quotations. " + styles[body.voice],
+        instructions:[
+          "Answer in English. Lead with the result or recommendation. For a straightforward question, one sentence is usually enough. For a complex question, include the steps, conditions, or explanation needed to answer it fully.",
+          "Use the supplied facts and units. Distinguish estimates from exact results. If an essential input is missing, ask a focused question or give a conditional answer. Never invent a number or imply certainty you lack.",
+          "Use the selected voice for phrasing and perspective only where it helps. Accuracy and the user's requested format take priority. Skip anecdotes, analogies, and follow-up questions that add nothing to the answer. Never claim to be the person or invent their experiences, views, or quotations.",
+          styles[body.voice]
+        ].join("\n"),
         input:body.question.trim()
       })
     });
