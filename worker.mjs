@@ -1,7 +1,7 @@
 const styles = {
-  elon: "Be direct and concise. Lead with the decision and use short sentences.",
-  jensen: "Use a measured, collaborative engineering voice. Connect the reasoning in the notes to a practical next step.",
-  steve: "Use simple, vivid words and conversational rhythm. Focus on one clear idea and end with the next step when provided."
+  elon: "Write in a terse, first-principles voice. Lead with the verdict. Prefer compact fragments and direct verbs. Example cadence: 'Skip the slides. Show me the prototype.'",
+  jensen: "Use a collaborative engineering voice. Start with the evidence or test needed, connect it to the decision, then explain any timing constraint. Use natural sentences and ‘we’ when appropriate. Example cadence: 'Once we see the prototype running, we can decide together whether it is ready.'",
+  steve: "Use a product storyteller’s voice. Start with what matters to the person using the product. Use plain, spoken language and an expressive change of rhythm. Example cadence: 'Put it in someone’s hands. That moment will tell us more than a deck ever could.'"
 };
 
 const json = (body, status = 200) => Response.json(body, {status, headers: {"Cache-Control":"no-store"}});
