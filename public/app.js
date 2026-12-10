@@ -11,10 +11,13 @@ for (let i = 0; i < 46; i++) {
 let busy = false;
 let draftVoice = "";
 function updateVoice() {
-  $("tag").textContent = "AI · " + names[draftVoice || selection()] + " style";
+  const responder = names[draftVoice || selection()];
+  $("reply-title").textContent = responder + "’s reply";
+  $("tag").textContent = "AI · " + responder + " style";
   if (!busy) $("generate").lastChild.textContent = " Ask " + names[selection()];
 }
 $("studio").addEventListener("change", updateVoice);
+updateVoice();
 $("example").onclick = () => {
   $("question").value = "I have a prototype and one week before launch. What should I focus on first?";
   $("question").setCustomValidity("");
