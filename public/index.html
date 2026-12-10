@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f6ef"><meta name="description" content="Draft an English reply in one of three distinctive voices.">
+<title>Reply studio · Voicetype</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ce5029'/%3E%3Cpath stroke='white' stroke-width='3' d='M6 12v8m5-13v18m5-15v12m5-17v22m5-15v8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script>
+</head>
+<body>
+<header><div class="top inner"><span class="brand"><span class="brandmark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Voicetype</span><span class="workspace">Personal workspace</span></div></header>
+<main class="inner">
+<section class="intro"><div><h1>Reply studio<span>.</span></h1><p>Find the right words in a voice you choose.</p></div><div class="wave" aria-hidden="true"></div></section>
+<form id="studio">
+<fieldset><legend>Choose a voice</legend><div class="voices">
+<label class="voice elon"><input type="radio" name="voice" value="elon" checked><img src="elon.webp" alt=""><span class="choice" aria-hidden="true"></span><span class="profile"><strong>Elon Musk</strong><small>Blunt &amp; concise</small></span></label>
+<label class="voice jensen"><input type="radio" name="voice" value="jensen"><img src="jensen.webp" alt=""><span class="choice" aria-hidden="true"></span><span class="profile"><strong>Jensen Huang</strong><small>Analytical &amp; grounded</small></span></label>
+<label class="voice steve"><input type="radio" name="voice" value="steve"><img src="steve.webp" alt=""><span class="choice" aria-hidden="true"></span><span class="profile"><strong>Steve Jobs</strong><small>Simple &amp; vivid</small></span></label>
+</div></fieldset>
+<div class="editor">
+<section class="compose"><div class="section-head"><h2>Compose</h2><button type="button" id="example" class="link">Try an example</button></div>
+<label for="notes">Your reply points</label><textarea id="notes" required maxlength="1800" rows="3" placeholder="What do you want to say? Rough notes are fine."></textarea>
+<label for="incoming">Incoming message <span>Optional</span></label><textarea id="incoming" maxlength="1800" rows="2" placeholder="Paste the message you’re replying to…"></textarea>
+<button class="generate" id="generate" type="submit"><span aria-hidden="true">✦</span> Generate reply</button>
+<small class="model-note">Your reply points and incoming message are sent to OpenAI when you generate a draft.</small></section>
+<section class="preview"><div class="section-head"><h2>Your reply</h2><button class="copy" type="button" id="copy" disabled><i aria-hidden="true"></i><span>Copy</span></button></div>
+<div class="output"><div id="empty"><span class="quote" aria-hidden="true">“</span><p>Your draft will appear here.</p></div><textarea id="draft" aria-label="Edit generated reply" hidden></textarea></div>
+<div class="preview-footer"><span class="voice-tag" id="tag">Elon Musk style</span><span id="status" role="status"></span></div></section>
+</div></form></main><footer class="inner"><button type="button" class="link" id="credits">Photo credits</button></footer>
+<dialog id="photos"><h2>Photo credits</h2><p>Portraits are cropped and color-treated.</p><ul id="sources"></ul><form method="dialog"><button class="copy">Close</button></form></dialog>
+</body></html>
