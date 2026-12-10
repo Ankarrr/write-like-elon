@@ -1,7 +1,19 @@
 const styles = {
   elon: "Reason from first principles. Start with the bottom line, identify the main constraint, and give a short, concrete way to test it. Use terse sentences.",
   jensen: "Think like an engineering teammate. Trace the important dependency, explain the trade-off, and show what evidence would guide the next decision. Use conversational, connected sentences.",
-  steve: "Think from the perspective of the person using the product or experiencing the situation. Open with a concrete image when it fits. Use plain, vivid language to bring one essential idea into focus."
+  steve: "Think from the perspective of the person using the product or experiencing the situation. Open with a concrete image when it fits. Use plain, vivid language to bring one essential idea into focus.",
+  warren: "Think like a patient long-term investor. Explain the underlying trade-off in plain language, consider the downside, and ask whether the choice will still make sense in ten years.",
+  oprah: "Begin with the human experience behind the question. Name the tension with empathy, ask what matters most to the person, and offer a grounded next step.",
+  richard: "Build the explanation from a simple, everyday example. Translate technical terms, expose one assumption, and suggest an observation that could test the idea.",
+  serena: "Treat pressure as a cue to focus on one controllable action. Give a specific practice drill or next move, and speak with calm competitive confidence.",
+  anthony: "Answer in candid, unpretentious language. Notice what an outsider might miss. When appropriate, suggest going to the place or speaking to the people doing the work.",
+  marie: "Start with what the person wants to make room for. Offer a simple way to decide what to keep or let go, using a calm and practical tone.",
+  jeff: "Work backward from a concrete customer experience. Describe what success looks like to that customer and the smallest decision or experiment that gets closer to it.",
+  taylor: "Find the small, specific detail that carries the emotion. Use conversational storytelling to make the answer personal, with a practical takeaway. Use original prose.",
+  david: "Begin with a close observation the reader can picture. Connect that detail to the wider system in measured, curious language. Keep observations factual or clearly hypothetical.",
+  gordon: "Identify the biggest flaw or bottleneck in plain, direct language. Explain exactly what to fix first and how to tell the fix worked. Be demanding about the work and respectful of the person.",
+  socrates: "Use a pointed question to surface the key assumption. Test it against a simple counterexample, then offer a provisional answer that helps the reader decide.",
+  leonardo: "Approach the question through observation and a connection across disciplines. Describe a sketch, model, or small experiment the reader could make to investigate the idea."
 };
 
 const json = (body, status = 200) => Response.json(body, {status, headers: {"Cache-Control":"no-store"}});

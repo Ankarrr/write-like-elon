@@ -1,6 +1,24 @@
 const $ = id => document.getElementById(id);
-const names = {elon:"Elon Musk", jensen:"Jensen Huang", steve:"Steve Jobs"};
+const cards = [...$("voices").querySelectorAll(".voice")];
+const names = Object.fromEntries(cards.map(card => [
+  card.querySelector("input").value, card.querySelector("strong").textContent
+]));
 const selection = () => $("studio").elements.voice.value;
+function updatePicker() {
+  const expanded = $("toggle-voices").getAttribute("aria-expanded") === "true";
+  const selected = cards.find(card => card.querySelector("input").checked);
+  const visible = cards.slice(0, 3);
+  if (!visible.includes(selected)) visible[2] = selected;
+  for (const card of cards) card.hidden = !expanded && !visible.includes(card);
+  $("toggle-voices").textContent = expanded ? "Show fewer people" : "Show all " + cards.length + " people";
+}
+$("toggle-voices").onclick = () => {
+  const toggle = $("toggle-voices");
+  toggle.setAttribute("aria-expanded", String(toggle.getAttribute("aria-expanded") !== "true"));
+  updatePicker();
+};
+$("voices").addEventListener("change", updatePicker);
+updatePicker();
 const wave = document.querySelector(".wave");
 for (let i = 0; i < 46; i++) {
   const bar = document.createElement("i");
@@ -81,7 +99,9 @@ $("credits").onclick = async () => {
     const item = document.createElement("li");
     const photo = document.createElement("a");
     photo.href = source; photo.textContent = name.replaceAll("_"," ");
-    const terms = document.createElement("a"); terms.href = licenseUrl; terms.textContent = license;
+    const terms = document.createElement(licenseUrl ? "a" : "span");
+    if (licenseUrl) terms.href = licenseUrl;
+    terms.textContent = license;
     item.append(photo, " · " + artist + " · ", terms);
     $("sources").append(item);
   }
