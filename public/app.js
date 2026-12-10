@@ -10,18 +10,20 @@ for (let i = 0; i < 46; i++) {
 }
 let busy = false;
 let draftVoice = "";
-const updateTag = () => $("tag").textContent = names[draftVoice || selection()] + " style";
-$("studio").addEventListener("change", updateTag);
+function updateVoice() {
+  $("tag").textContent = "AI · " + names[draftVoice || selection()] + " style";
+  if (!busy) $("generate").lastChild.textContent = " Ask " + names[selection()];
+}
+$("studio").addEventListener("change", updateVoice);
 $("example").onclick = () => {
-  $("incoming").value = "Can we launch the new dashboard on Friday?";
-  $("notes").value = "Friday is too soon. Test it with three customers first, then decide on Monday.";
-  $("notes").setCustomValidity("");
-  $("notes").focus();
+  $("question").value = "I have a prototype and one week before launch. What should I focus on first?";
+  $("question").setCustomValidity("");
+  $("question").focus();
 };
 function finish(message) {
   busy = false;
   $("generate").disabled = false;
-  $("generate").innerHTML = '<span aria-hidden="true">✦</span> Generate reply';
+  updateVoice();
   $("status").textContent = message;
   $("studio").removeAttribute("aria-busy");
   $("copy").disabled = !$("draft").value.trim();
@@ -29,36 +31,35 @@ function finish(message) {
 $("studio").onsubmit = async event => {
   event.preventDefault();
   if (busy) return;
-  const notes = $("notes").value.trim();
-  if (!notes) {
-    $("notes").setCustomValidity("Add a point you want to make.");
-    $("notes").reportValidity();
+  const question = $("question").value.trim();
+  if (!question) {
+    $("question").setCustomValidity("Enter your question.");
+    $("question").reportValidity();
     return;
   }
   const voice = selection();
   busy = true;
   $("generate").disabled = true;
-  $("generate").textContent = "Generating…";
-  $("status").textContent = "Writing with OpenAI…";
+  $("generate").lastChild.textContent = " Answering…";
+  $("status").textContent = "Thinking…";
   $("studio").setAttribute("aria-busy","true");
   try {
-    const response = await fetch("/api/reply", {
+    const response = await fetch("/api/answer", {
       method: "POST",
       headers: {"Content-Type":"application/json"},
-      body: JSON.stringify({voice, notes, incoming:$("incoming").value.trim()})
+      body: JSON.stringify({voice, question})
     });
     const data = await response.json();
-    if (!response.ok) { finish(data.error || "Couldn’t generate a reply. Try again."); return; }
+    if (!response.ok) { finish(data.error || "Couldn’t generate an answer. Try again."); return; }
     draftVoice = voice;
-    updateTag();
-    $("draft").value = data.reply;
+    $("draft").value = data.answer;
     $("draft").hidden = false;
     $("empty").hidden = true;
-    finish("Draft ready");
+    finish("Answer ready");
     if (matchMedia("(max-width:620px)").matches) $("draft").scrollIntoView({block:"center"});
-  } catch { finish("Couldn’t reach the reply service. Refresh the page and try again."); }
+  } catch { finish("Couldn’t reach the answer service. Refresh the page and try again."); }
 };
-$("notes").oninput = () => $("notes").setCustomValidity("");
+$("question").oninput = () => $("question").setCustomValidity("");
 $("draft").oninput = () => { $("copy").disabled = !$("draft").value.trim(); $("status").textContent = ""; };
 $("copy").onclick = async () => {
   try {
@@ -66,7 +67,7 @@ $("copy").onclick = async () => {
     $("status").textContent = "Copied to clipboard";
   } catch {
     $("draft").focus(); $("draft").select();
-    $("status").textContent = "Draft selected. Use your device’s Copy command.";
+    $("status").textContent = "Answer selected. Use your device’s Copy command.";
   }
 };
 $("credits").onclick = async () => {
