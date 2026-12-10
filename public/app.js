@@ -1,24 +1,4 @@
 const $ = id => document.getElementById(id);
-const cards = [...$("voices").querySelectorAll(".voice")];
-const names = Object.fromEntries(cards.map(card => [
-  card.querySelector("input").value, card.querySelector("strong").textContent
-]));
-const selection = () => $("studio").elements.voice.value;
-function updatePicker() {
-  const expanded = $("toggle-voices").getAttribute("aria-expanded") === "true";
-  const selected = cards.find(card => card.querySelector("input").checked);
-  const visible = cards.slice(0, 3);
-  if (!visible.includes(selected)) visible[2] = selected;
-  for (const card of cards) card.hidden = !expanded && !visible.includes(card);
-  $("toggle-voices").textContent = expanded ? "Show fewer people" : "Show all " + cards.length + " people";
-}
-$("toggle-voices").onclick = () => {
-  const toggle = $("toggle-voices");
-  toggle.setAttribute("aria-expanded", String(toggle.getAttribute("aria-expanded") !== "true"));
-  updatePicker();
-};
-$("voices").addEventListener("change", updatePicker);
-updatePicker();
 const wave = document.querySelector(".wave");
 for (let i = 0; i < 46; i++) {
   const bar = document.createElement("i");
@@ -27,15 +7,6 @@ for (let i = 0; i < 46; i++) {
   wave.append(bar);
 }
 let busy = false;
-let draftVoice = "";
-function updateVoice() {
-  const responder = names[draftVoice || selection()];
-  $("reply-title").textContent = responder + "’s reply";
-  $("tag").textContent = "AI · " + responder + " style";
-  if (!busy) $("generate").lastChild.textContent = " Ask " + names[selection()];
-}
-$("studio").addEventListener("change", updateVoice);
-updateVoice();
 $("example").onclick = () => {
   $("question").value = "I have a prototype and one week before launch. What should I focus on first?";
   $("question").setCustomValidity("");
@@ -44,10 +15,10 @@ $("example").onclick = () => {
 function finish(message) {
   busy = false;
   $("generate").disabled = false;
-  updateVoice();
+  $("generate").lastChild.textContent = " Draw a reply";
   $("status").textContent = message;
   $("studio").removeAttribute("aria-busy");
-  $("copy").disabled = !$("draft").value.trim();
+  $("copy").disabled = !$("draft").innerText.trim();
 }
 $("studio").onsubmit = async event => {
   event.preventDefault();
@@ -58,37 +29,43 @@ $("studio").onsubmit = async event => {
     $("question").reportValidity();
     return;
   }
-  const voice = selection();
   busy = true;
   $("generate").disabled = true;
-  $("generate").lastChild.textContent = " Answering…";
-  $("status").textContent = "Thinking…";
+  $("generate").lastChild.textContent = " Drawing…";
+  $("status").textContent = "Drawing a voice…";
   $("studio").setAttribute("aria-busy","true");
   try {
     const response = await fetch("/api/answer", {
       method: "POST",
       headers: {"Content-Type":"application/json"},
-      body: JSON.stringify({voice, question})
+      body: JSON.stringify({question})
     });
     const data = await response.json();
     if (!response.ok) { finish(data.error || "Couldn’t generate an answer. Try again."); return; }
-    draftVoice = voice;
-    $("draft").value = data.answer;
-    $("draft").hidden = false;
+    $("draft").textContent = data.answer;
+    $("author").textContent = data.name;
+    $("reply-title").textContent = data.name + "’s reply";
+    $("portrait").src = data.voice + ".webp";
+    $("quote-card").hidden = false;
     $("empty").hidden = true;
-    finish("Answer ready");
+    finish("Quote ready");
     if (matchMedia("(max-width:620px)").matches) $("draft").scrollIntoView({block:"center"});
   } catch { finish("Couldn’t reach the answer service. Refresh the page and try again."); }
 };
 $("question").oninput = () => $("question").setCustomValidity("");
-$("draft").oninput = () => { $("copy").disabled = !$("draft").value.trim(); $("status").textContent = ""; };
+$("draft").oninput = () => { $("copy").disabled = !$("draft").innerText.trim(); $("status").textContent = ""; };
 $("copy").onclick = async () => {
   try {
-    await navigator.clipboard.writeText($("draft").value);
+    const text = $("draft").innerText.trim();
+    await navigator.clipboard.writeText("“" + text + "”\n— AI-generated, inspired by " + $("author").textContent);
     $("status").textContent = "Copied to clipboard";
   } catch {
-    $("draft").focus(); $("draft").select();
-    $("status").textContent = "Answer selected. Use your device’s Copy command.";
+    const range = document.createRange();
+    range.selectNodeContents($("quote-card"));
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    $("status").textContent = "Quote selected. Use your device’s Copy command.";
   }
 };
 $("credits").onclick = async () => {
